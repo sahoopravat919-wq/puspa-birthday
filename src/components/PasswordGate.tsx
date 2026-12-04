@@ -25,7 +25,9 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
 
     if (entered === SECRET_PASSWORD) {
       setErrorMsg(null);
-      playCelebrationChord();
+      if (!startMusicOnUnlock) {
+        playCelebrationChord();
+      }
       onUnlock(startMusicOnUnlock);
     } else {
       setErrorMsg('Wrong password. Access denied — please enter the correct password.');
@@ -116,7 +118,7 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
               className="w-4 h-4 rounded accent-primary cursor-pointer"
             />
             <span className="font-body-sm text-xs text-on-surface-variant">
-              Play her favorite song (Dhadak) when unlocked
+              Play Happy Birthday song when unlocked
             </span>
           </label>
 

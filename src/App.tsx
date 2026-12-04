@@ -35,7 +35,7 @@ export default function App() {
   const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
   const [activeScreen, setActiveScreen] = useState<ScreenId>('surprise');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [activeSongId, setActiveSongId] = useState<SongId>('her-fav-1');
+  const [activeSongId, setActiveSongId] = useState<SongId>('birthday-serenade');
   const [customMeta, setCustomMeta] = useState<Partial<Record<SongId, SavedSongMeta>>>(() =>
     loadSavedSongTitles()
   );
@@ -76,8 +76,9 @@ export default function App() {
     setActiveScreen('surprise');
     handleBurstLove();
     if (startMusic) {
+      setActiveSongId('birthday-serenade');
       setIsMusicPlaying(true);
-      startSongPlayback(activeSongId);
+      startSongPlayback('birthday-serenade');
     }
   };
 
