@@ -16,12 +16,20 @@ import { SurpriseHomeView } from './components/SurpriseHomeView';
 import type { ScreenId } from './data/celebrationData';
 import {
   BUILTIN_SONGS,
-  setCustomSongSource,
   setSongVolume,
+  setTrackCustomAudioUrl,
   startSongPlayback,
   stopSongPlayback,
   type SongId,
 } from './utils/audio';
+import {
+  deleteSongBlob,
+  loadAllSavedSongBlobs,
+  loadSavedSongTitles,
+  saveSongBlob,
+  saveSongMeta,
+  type SavedSongMeta,
+} from './utils/songStorage';
 
 const UNLOCK_STORAGE_KEY = 'puspa_celebration_unlocked';
 
@@ -35,10 +43,32 @@ export default function App() {
   });
   const [activeScreen, setActiveScreen] = useState<ScreenId>('surprise');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [activeSongId, setActiveSongId] = useState<SongId>('birthday-serenade');
-  const [customSongName, setCustomSongName] = useState<string | null>(null);
+  const [activeSongId, setActiveSongId] = useState<SongId>('her-fav-1');
+  const [customMeta, setCustomMeta] = useState<Partial<Record<SongId, SavedSongMeta>>>(() =>
+    loadSavedSongTitles()
+  );
+  const [customAudioLoaded, setCustomAudioLoaded] = useState<Partial<Record<SongId, boolean>>>({});
   const [volume, setVolume] = useState(0.75);
   const [burstTick, setBurstTick] = useState(0);
+
+  useEffect(() => {
+    let mounted = true;
+    void loadAllSavedSongBlobs().then((urls) => {
+      if (!mounted) return;
+      const loadedFlags: Partial<Record<SongId, boolean>> = {};
+      (Object.keys(urls) as SongId[]).forEach((id) => {
+        const url = urls[id];
+        if (url) {
+          setTrackCustomAudioUrl(id, url);
+          loadedFlags[id] = true;
+        }
+      });
+      setCustomAudioLoaded(loadedFlags);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleNavigate = (screen: ScreenId) => {
     setActiveScreen(screen);
@@ -93,14 +123,51 @@ export default function App() {
     startSongPlayback(songId);
   };
 
-  const handleUploadCustomSong = (file: File) => {
+  const handleUploadTrackAudio = (songId: SongId, file: File) => {
     const objectUrl = URL.createObjectURL(file);
-    setCustomSongSource(objectUrl);
-    const cleanName = file.name.replace(/\.[^/.]+$/, '');
-    setCustomSongName(cleanName);
-    setActiveSongId('custom');
+    setTrackCustomAudioUrl(songId, objectUrl);
+    void saveSongBlob(songId, file);
+
+    const existingTitle = customMeta[songId]?.title;
+    const cleanFileName = file.name.replace(/\.[^/.]+$/, '');
+    const nextMeta: SavedSongMeta = {
+      title: existingTitle || cleanFileName,
+      fileName: file.name,
+    };
+    saveSongMeta(songId, nextMeta);
+
+    setCustomMeta((prev) => ({ ...prev, [songId]: nextMeta }));
+    setCustomAudioLoaded((prev) => ({ ...prev, [songId]: true }));
+    setActiveSongId(songId);
     setIsMusicPlaying(true);
-    startSongPlayback('custom');
+    startSongPlayback(songId);
+  };
+
+  const handleRenameTrack = (songId: SongId, newTitle: string) => {
+    const prevMeta = customMeta[songId];
+    const nextMeta: SavedSongMeta = {
+      title: newTitle,
+      fileName: prevMeta?.fileName || '',
+    };
+    saveSongMeta(songId, nextMeta);
+    setCustomMeta((prev) => ({ ...prev, [songId]: nextMeta }));
+  };
+
+  const handleResetTrack = (songId: SongId) => {
+    setTrackCustomAudioUrl(songId, null);
+    void deleteSongBlob(songId);
+    saveSongMeta(songId, null);
+
+    setCustomMeta((prev) => {
+      const copy = { ...prev };
+      delete copy[songId];
+      return copy;
+    });
+    setCustomAudioLoaded((prev) => ({ ...prev, [songId]: false }));
+
+    if (activeSongId === songId && isMusicPlaying) {
+      startSongPlayback(songId);
+    }
   };
 
   const handleChangeVolume = (nextVol: number) => {
@@ -111,14 +178,12 @@ export default function App() {
   useEffect(() => {
     return () => {
       stopSongPlayback();
-      setCustomSongSource(null);
     };
   }, []);
 
+  const baseTrack = BUILTIN_SONGS.find((s) => s.id === activeSongId);
   const currentSongTitle =
-    activeSongId === 'custom'
-      ? customSongName || 'Custom Song'
-      : BUILTIN_SONGS.find((s) => s.id === activeSongId)?.title || 'Birthday Song';
+    customMeta[activeSongId]?.title || baseTrack?.title || 'Birthday Song';
 
   return (
     <>
@@ -141,11 +206,14 @@ export default function App() {
             onBurstLove={handleBurstLove}
             isMusicPlaying={isMusicPlaying}
             activeSongId={activeSongId}
-            customSongName={customSongName}
+            customMeta={customMeta}
+            customAudioLoaded={customAudioLoaded}
             volume={volume}
             onToggleMusic={handleToggleMusic}
             onSelectSong={handleSelectSong}
-            onUploadCustomSong={handleUploadCustomSong}
+            onUploadTrackAudio={handleUploadTrackAudio}
+            onRenameTrack={handleRenameTrack}
+            onResetTrack={handleResetTrack}
             onChangeVolume={handleChangeVolume}
           />
         )}
@@ -155,11 +223,14 @@ export default function App() {
             onBurstLove={handleBurstLove}
             isMusicPlaying={isMusicPlaying}
             activeSongId={activeSongId}
-            customSongName={customSongName}
+            customMeta={customMeta}
+            customAudioLoaded={customAudioLoaded}
             volume={volume}
             onToggleMusic={handleToggleMusic}
             onSelectSong={handleSelectSong}
-            onUploadCustomSong={handleUploadCustomSong}
+            onUploadTrackAudio={handleUploadTrackAudio}
+            onRenameTrack={handleRenameTrack}
+            onResetTrack={handleResetTrack}
             onChangeVolume={handleChangeVolume}
           />
         )}

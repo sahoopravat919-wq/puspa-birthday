@@ -1,32 +1,38 @@
-// Multi-voice Web Audio API song synthesizer + custom audio file player
+// Multi-voice Web Audio API song synthesizer + per-track custom audio file playback
 
-export type SongId = 'birthday-serenade' | 'golden-lullaby' | 'starlight-wish' | 'custom';
+export type SongId = 'birthday-serenade' | 'her-fav-1' | 'her-fav-2' | 'my-song-for-her';
 
 export interface SongTrack {
   id: SongId;
+  badge: string;
   title: string;
   subtitle: string;
-  bpmLabel: string;
 }
 
 export const BUILTIN_SONGS: SongTrack[] = [
   {
+    id: 'her-fav-1',
+    badge: 'Her Favorite #1',
+    title: 'Dhadak (Title Track)',
+    subtitle: 'Ajay-Atul • Ajay Gogavale & Shreya Ghoshal',
+  },
+  {
+    id: 'her-fav-2',
+    badge: 'Her Favorite #2',
+    title: 'Sapna Jahan',
+    subtitle: 'Brothers • Sonu Nigam & Neeti Mohan',
+  },
+  {
+    id: 'my-song-for-her',
+    badge: 'My Song for Her',
+    title: 'Achchi Lagti Ho',
+    subtitle: 'Dedicated to Puspa ❤️ • Kuch Naa Kaho',
+  },
+  {
     id: 'birthday-serenade',
+    badge: 'Birthday Anthem',
     title: 'Happy Birthday Serenade',
     subtitle: 'Warm Piano & Strings Arrangement',
-    bpmLabel: '3/4 Waltz',
-  },
-  {
-    id: 'golden-lullaby',
-    title: 'Golden Hour Lullaby',
-    subtitle: 'Dreamy Acoustic Music Box',
-    bpmLabel: 'Soft Ballad',
-  },
-  {
-    id: 'starlight-wish',
-    title: 'Starlight Celebration',
-    subtitle: 'Cheerful Chimes & Warm Pad',
-    bpmLabel: 'Uplifting',
   },
 ];
 
@@ -37,17 +43,18 @@ interface MelodyStep {
   ms: number;
 }
 
-// Note frequencies (Hz)
 const N = {
   C3: 130.81,
   D3: 146.83,
   E3: 164.81,
   F3: 174.61,
+  Fs3: 185.0,
   G3: 196.0,
   A3: 220.0,
   Bb3: 233.08,
   B3: 246.94,
   C4: 261.63,
+  Cs4: 277.18,
   D4: 293.66,
   Eb4: 311.13,
   E4: 329.63,
@@ -58,17 +65,97 @@ const N = {
   Bb4: 466.16,
   B4: 493.88,
   C5: 523.25,
+  Cs5: 554.37,
   D5: 587.33,
   Eb5: 622.25,
   E5: 659.25,
-  F5: 698.46,
+  Fs5: 739.99,
   G5: 783.99,
   A5: 880.0,
 };
 
-const SONG_ARRANGEMENTS: Record<Exclude<SongId, 'custom'>, MelodyStep[]> = {
+const SONG_ARRANGEMENTS: Record<SongId, MelodyStep[]> = {
+  // Her Favorite #1: Romantic D major ballad (D - A - Bm - G)
+  'her-fav-1': [
+    { melody: N.Fs4, chord: [N.D3, N.A3, N.D4], bass: N.D3, ms: 460 },
+    { melody: N.A4, ms: 420 },
+    { melody: N.D5, ms: 540 },
+    { melody: N.Cs5, chord: [N.A3, N.Cs4, N.E4], bass: N.A3, ms: 460 },
+    { melody: N.A4, ms: 420 },
+    { melody: N.E4, ms: 560 },
+
+    { melody: N.D4, chord: [N.B3, N.D4, N.Fs4], bass: N.B3, ms: 440 },
+    { melody: N.Fs4, ms: 420 },
+    { melody: N.B4, ms: 520 },
+    { melody: N.A4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 460 },
+    { melody: N.G4, ms: 440 },
+    { melody: N.Fs4, ms: 620 },
+
+    { melody: N.A4, chord: [N.D3, N.A3, N.Fs4], bass: N.D3, ms: 440 },
+    { melody: N.D5, ms: 420 },
+    { melody: N.Fs5, ms: 560 },
+    { melody: N.E5, chord: [N.A3, N.Cs4, N.E4], bass: N.A3, ms: 460 },
+    { melody: N.Cs5, ms: 420 },
+    { melody: N.A4, ms: 540 },
+
+    { melody: N.B4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 460 },
+    { melody: N.A4, ms: 420 },
+    { melody: N.G4, chord: [N.A3, N.D4, N.E4], bass: N.A3, ms: 460 },
+    { melody: N.Fs4, chord: [N.D3, N.A3, N.D4, N.Fs4], bass: N.D3, ms: 960 },
+  ],
+
+  // Her Favorite #2: Dreamy Acoustic Am - F - C - G melody
+  'her-fav-2': [
+    { melody: N.E4, chord: [N.A3, N.C4, N.E4], bass: N.A3, ms: 420 },
+    { melody: N.A4, ms: 380 },
+    { melody: N.C5, ms: 440 },
+    { melody: N.B4, ms: 420 },
+    { melody: N.A4, chord: [N.F3, N.A3, N.C4], bass: N.F3, ms: 440 },
+    { melody: N.F4, ms: 420 },
+    { melody: N.E4, ms: 560 },
+
+    { melody: N.G4, chord: [N.C3, N.G3, N.E4], bass: N.C3, ms: 420 },
+    { melody: N.C5, ms: 380 },
+    { melody: N.E5, ms: 480 },
+    { melody: N.D5, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 440 },
+    { melody: N.B4, ms: 420 },
+    { melody: N.G4, ms: 560 },
+
+    { melody: N.A4, chord: [N.F3, N.C4, N.F4], bass: N.F3, ms: 420 },
+    { melody: N.C5, ms: 380 },
+    { melody: N.D5, ms: 440 },
+    { melody: N.E5, chord: [N.C3, N.E3, N.G3], bass: N.C3, ms: 480 },
+    { melody: N.C5, ms: 420 },
+    { melody: N.B4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 440 },
+    { melody: N.A4, chord: [N.A3, N.C4, N.E4], bass: N.A3, ms: 920 },
+  ],
+
+  // My Song for Her: Heartfelt G major dedication song (G - D - Em - C)
+  'my-song-for-her': [
+    { melody: N.D4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 380 },
+    { melody: N.G4, ms: 360 },
+    { melody: N.B4, ms: 420 },
+    { melody: N.D5, chord: [N.G3, N.B3, N.D4], ms: 540 },
+    { melody: N.B4, ms: 380 },
+
+    { melody: N.C5, chord: [N.C3, N.E3, N.G3], bass: N.C3, ms: 400 },
+    { melody: N.A4, ms: 380 },
+    { melody: N.Fs4, chord: [N.D3, N.A3, N.D4], bass: N.D3, ms: 440 },
+    { melody: N.D4, ms: 480 },
+
+    { melody: N.E4, chord: [N.E3, N.G3, N.B3], bass: N.E3, ms: 380 },
+    { melody: N.G4, ms: 360 },
+    { melody: N.B4, ms: 420 },
+    { melody: N.E5, chord: [N.C3, N.E3, N.G3, N.B3], bass: N.C3, ms: 560 },
+    { melody: N.D5, ms: 400 },
+
+    { melody: N.B4, chord: [N.D3, N.G3, N.B3], bass: N.D3, ms: 440 },
+    { melody: N.A4, ms: 400 },
+    { melody: N.G4, chord: [N.G3, N.B3, N.D4, N.G4], bass: N.G3, ms: 980 },
+  ],
+
+  // Classic Happy Birthday Serenade (F major)
   'birthday-serenade': [
-    // Phrase 1: Happy Birthday to You (F major)
     { melody: N.C4, ms: 280 },
     { melody: N.C4, ms: 200 },
     { melody: N.D4, chord: [N.F3, N.A3, N.C4], bass: N.F3, ms: 480 },
@@ -76,7 +163,6 @@ const SONG_ARRANGEMENTS: Record<Exclude<SongId, 'custom'>, MelodyStep[]> = {
     { melody: N.F4, chord: [N.F3, N.A3, N.C4], ms: 480 },
     { melody: N.E4, chord: [N.C3, N.G3, N.Bb3, N.E4], bass: N.C3, ms: 900 },
 
-    // Phrase 2: Happy Birthday to You
     { melody: N.C4, ms: 280 },
     { melody: N.C4, ms: 200 },
     { melody: N.D4, chord: [N.C3, N.G3, N.Bb3], bass: N.C3, ms: 480 },
@@ -84,7 +170,6 @@ const SONG_ARRANGEMENTS: Record<Exclude<SongId, 'custom'>, MelodyStep[]> = {
     { melody: N.G4, chord: [N.C3, N.G3, N.Bb3], ms: 480 },
     { melody: N.F4, chord: [N.F3, N.A3, N.C4], bass: N.F3, ms: 900 },
 
-    // Phrase 3: Happy Birthday dear Puspa
     { melody: N.C4, ms: 280 },
     { melody: N.C4, ms: 200 },
     { melody: N.C5, chord: [N.F3, N.A3, N.C4], bass: N.F3, ms: 480 },
@@ -93,7 +178,6 @@ const SONG_ARRANGEMENTS: Record<Exclude<SongId, 'custom'>, MelodyStep[]> = {
     { melody: N.E4, ms: 460 },
     { melody: N.D4, chord: [N.Bb3, N.D4, N.F4], ms: 840 },
 
-    // Phrase 4: Happy Birthday to You
     { melody: N.Bb4, ms: 280 },
     { melody: N.Bb4, ms: 200 },
     { melody: N.A4, chord: [N.F3, N.C4, N.F4], bass: N.C3, ms: 480 },
@@ -101,69 +185,18 @@ const SONG_ARRANGEMENTS: Record<Exclude<SongId, 'custom'>, MelodyStep[]> = {
     { melody: N.G4, chord: [N.C3, N.G3, N.Bb3], bass: N.C3, ms: 480 },
     { melody: N.F4, chord: [N.F3, N.A3, N.C4, N.F4], bass: N.F3, ms: 1050 },
   ],
-
-  'golden-lullaby': [
-    // Warm C major - Am7 - Fmaj7 - Gsus4 birthday waltz
-    { melody: N.E4, chord: [N.C3, N.G3, N.E4], bass: N.C3, ms: 460 },
-    { melody: N.G4, ms: 440 },
-    { melody: N.C5, ms: 480 },
-    { melody: N.B4, chord: [N.A3, N.C4, N.E4], bass: N.A3, ms: 460 },
-    { melody: N.A4, ms: 440 },
-    { melody: N.G4, ms: 480 },
-
-    { melody: N.F4, chord: [N.F3, N.A3, N.C4, N.E4], bass: N.F3, ms: 460 },
-    { melody: N.A4, ms: 440 },
-    { melody: N.G4, ms: 480 },
-    { melody: N.E4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 460 },
-    { melody: N.D4, ms: 440 },
-    { melody: N.D4, ms: 520 },
-
-    { melody: N.E4, chord: [N.C3, N.G3, N.E4], bass: N.C3, ms: 460 },
-    { melody: N.G4, ms: 440 },
-    { melody: N.E5, ms: 480 },
-    { melody: N.D5, chord: [N.A3, N.C4, N.E4], bass: N.A3, ms: 460 },
-    { melody: N.C5, ms: 440 },
-    { melody: N.A4, ms: 480 },
-
-    { melody: N.G4, chord: [N.F3, N.A3, N.C4], bass: N.F3, ms: 460 },
-    { melody: N.F4, ms: 440 },
-    { melody: N.E4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 460 },
-    { melody: N.C4, chord: [N.C3, N.E3, N.G3, N.C4], bass: N.C3, ms: 960 },
-  ],
-
-  'starlight-wish': [
-    // Bright G major celebration
-    { melody: N.D4, chord: [N.G3, N.B3, N.D4], bass: N.G3, ms: 340 },
-    { melody: N.G4, ms: 340 },
-    { melody: N.B4, ms: 340 },
-    { melody: N.D5, chord: [N.G3, N.B3, N.D4], ms: 520 },
-    { melody: N.B4, ms: 340 },
-
-    { melody: N.C5, chord: [N.C3, N.E3, N.G3], bass: N.C3, ms: 380 },
-    { melody: N.A4, ms: 360 },
-    { melody: N.Fs4, chord: [N.D3, N.A3, N.D4], bass: N.D3, ms: 420 },
-    { melody: N.D4, ms: 460 },
-
-    { melody: N.E4, chord: [N.E3, N.G3, N.B3], bass: N.E3, ms: 340 },
-    { melody: N.G4, ms: 340 },
-    { melody: N.B4, ms: 340 },
-    { melody: N.E5, chord: [N.C3, N.E3, N.G3, N.B3], bass: N.C3, ms: 540 },
-    { melody: N.D5, ms: 380 },
-
-    { melody: N.B4, chord: [N.D3, N.G3, N.B3], bass: N.D3, ms: 420 },
-    { melody: N.A4, ms: 380 },
-    { melody: N.G4, chord: [N.G3, N.B3, N.D4, N.G4], bass: N.G3, ms: 940 },
-  ],
 };
 
 let audioCtx: AudioContext | null = null;
 let masterGain: GainNode | null = null;
 let melodyTimer: number | null = null;
 let melodyStep = 0;
-let activeSongId: SongId = 'birthday-serenade';
+let activeSongId: SongId = 'her-fav-1';
 let masterVolume = 0.75;
-let customAudioEl: HTMLAudioElement | null = null;
-let customAudioUrl: string | null = null;
+
+// Per-track uploaded custom audio URLs
+const trackCustomAudioUrls: Partial<Record<SongId, string>> = {};
+let activeHtmlAudio: HTMLAudioElement | null = null;
 
 function getAudioContext(): { ctx: AudioContext; out: GainNode } | null {
   try {
@@ -196,13 +229,9 @@ export function setSongVolume(volume: number): void {
   if (audioCtx && masterGain) {
     masterGain.gain.setTargetAtTime(masterVolume, audioCtx.currentTime, 0.04);
   }
-  if (customAudioEl) {
-    customAudioEl.volume = masterVolume;
+  if (activeHtmlAudio) {
+    activeHtmlAudio.volume = masterVolume;
   }
-}
-
-export function getSongVolume(): number {
-  return masterVolume;
 }
 
 export function playChime(
@@ -313,37 +342,34 @@ export function playCelebrationChord(): void {
   });
 }
 
-export function setCustomSongSource(objectUrl: string | null): void {
-  if (customAudioEl) {
-    customAudioEl.pause();
-    customAudioEl.src = '';
-    customAudioEl = null;
+export function setTrackCustomAudioUrl(songId: SongId, objectUrl: string | null): void {
+  const prevUrl = trackCustomAudioUrls[songId];
+  if (prevUrl && prevUrl !== objectUrl) {
+    URL.revokeObjectURL(prevUrl);
   }
-  if (customAudioUrl && customAudioUrl !== objectUrl) {
-    URL.revokeObjectURL(customAudioUrl);
-  }
-  customAudioUrl = objectUrl;
   if (objectUrl) {
-    customAudioEl = new Audio(objectUrl);
-    customAudioEl.loop = true;
-    customAudioEl.volume = masterVolume;
+    trackCustomAudioUrls[songId] = objectUrl;
+  } else {
+    delete trackCustomAudioUrls[songId];
   }
 }
 
-export function startSongPlayback(songId: SongId = activeSongId): void {
-  stopSongPlayback();
-  activeSongId = songId;
+const STATIC_SONG_URLS: Partial<Record<SongId, string>> = {
+  'her-fav-1':
+    '/assets/aistudio/Dhadak_-_Title_Track___Dhadak___Ishaan___Janhvi___Ajay_Gogavale___Shreya_Ghoshal___Ajay-Atul_128k__bd4a850d.mp3',
+  'her-fav-2':
+    '/assets/aistudio/Sapna_Jahan_Full_Video_-_Brothers_Akshay_Kumar__Jacqueline_Sonu_Nigam__Neeti_Mohan_128k__3d575927.mp3',
+  'my-song-for-her':
+    '/assets/aistudio/Achchi_Lagti_Ho_-_Full_Video___Kuch_Naa_Kaho___Abhishek_Bachchan___Aishwarya_Rai_Bachchan_128k__98a79895.mp3',
+};
 
-  if (songId === 'custom') {
-    if (customAudioEl) {
-      customAudioEl.volume = masterVolume;
-      void customAudioEl.play().catch(() => {
-        // Autoplay or playback error
-      });
-    }
-    return;
-  }
+const failedStaticSongs = new Set<SongId>();
 
+export function hasBuiltInStaticAudio(songId: SongId): boolean {
+  return Boolean(STATIC_SONG_URLS[songId]) && !failedStaticSongs.has(songId);
+}
+
+function startSynthArrangement(songId: SongId): void {
   const arrangement = SONG_ARRANGEMENTS[songId];
   melodyStep = 0;
 
@@ -370,12 +396,59 @@ export function startSongPlayback(songId: SongId = activeSongId): void {
   scheduleNext();
 }
 
+export function startSongPlayback(songId: SongId = activeSongId): void {
+  stopSongPlayback();
+  activeSongId = songId;
+
+  const customUrl = trackCustomAudioUrls[songId];
+  if (customUrl) {
+    const el = new Audio(customUrl);
+    el.loop = true;
+    el.volume = masterVolume;
+    activeHtmlAudio = el;
+    void el.play().catch(() => {
+      startSynthArrangement(songId);
+    });
+    return;
+  }
+
+  const staticUrl = STATIC_SONG_URLS[songId];
+  if (staticUrl && !failedStaticSongs.has(songId)) {
+    const el = new Audio(staticUrl);
+    el.loop = true;
+    el.volume = masterVolume;
+    el.onerror = () => {
+      failedStaticSongs.add(songId);
+      if (activeHtmlAudio === el) {
+        activeHtmlAudio = null;
+        startSynthArrangement(songId);
+      }
+    };
+    activeHtmlAudio = el;
+    void el.play().catch((err: unknown) => {
+      const errorName = err instanceof Error ? err.name : '';
+      if (errorName !== 'NotAllowedError') {
+        failedStaticSongs.add(songId);
+      }
+      if (activeHtmlAudio === el) {
+        activeHtmlAudio = null;
+        startSynthArrangement(songId);
+      }
+    });
+    return;
+  }
+
+  startSynthArrangement(songId);
+}
+
 export function stopSongPlayback(): void {
   if (melodyTimer !== null) {
     window.clearTimeout(melodyTimer);
     melodyTimer = null;
   }
-  if (customAudioEl) {
-    customAudioEl.pause();
+  if (activeHtmlAudio) {
+    activeHtmlAudio.pause();
+    activeHtmlAudio.currentTime = 0;
+    activeHtmlAudio = null;
   }
 }

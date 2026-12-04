@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ScreenId } from '../data/celebrationData';
 import { playCelebrationChord, playChime, type SongId } from '../utils/audio';
+import type { SavedSongMeta } from '../utils/songStorage';
 import { SongPlayerCard } from './SongPlayerCard';
 
 interface CakeCeremonyViewProps {
@@ -8,11 +9,14 @@ interface CakeCeremonyViewProps {
   onBurstLove: () => void;
   isMusicPlaying: boolean;
   activeSongId: SongId;
-  customSongName: string | null;
+  customMeta: Partial<Record<SongId, SavedSongMeta>>;
+  customAudioLoaded: Partial<Record<SongId, boolean>>;
   volume: number;
   onToggleMusic: () => void;
   onSelectSong: (songId: SongId) => void;
-  onUploadCustomSong: (file: File) => void;
+  onUploadTrackAudio: (songId: SongId, file: File) => void;
+  onRenameTrack: (songId: SongId, newTitle: string) => void;
+  onResetTrack: (songId: SongId) => void;
   onChangeVolume: (volume: number) => void;
 }
 
@@ -33,11 +37,14 @@ export function CakeCeremonyView({
   onBurstLove,
   isMusicPlaying,
   activeSongId,
-  customSongName,
+  customMeta,
+  customAudioLoaded,
   volume,
   onToggleMusic,
   onSelectSong,
-  onUploadCustomSong,
+  onUploadTrackAudio,
+  onRenameTrack,
+  onResetTrack,
   onChangeVolume,
 }: CakeCeremonyViewProps) {
   const [targetTimestamp] = useState(
@@ -341,11 +348,14 @@ export function CakeCeremonyView({
           <SongPlayerCard
             isPlaying={isMusicPlaying}
             activeSongId={activeSongId}
-            customSongName={customSongName}
+            customMeta={customMeta}
+            customAudioLoaded={customAudioLoaded}
             volume={volume}
             onTogglePlay={onToggleMusic}
             onSelectSong={onSelectSong}
-            onUploadCustomSong={onUploadCustomSong}
+            onUploadTrackAudio={onUploadTrackAudio}
+            onRenameTrack={onRenameTrack}
+            onResetTrack={onResetTrack}
             onChangeVolume={onChangeVolume}
           />
         </div>

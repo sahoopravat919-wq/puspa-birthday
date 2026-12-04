@@ -116,7 +116,7 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
               className="w-4 h-4 rounded accent-primary cursor-pointer"
             />
             <span className="font-body-sm text-xs text-on-surface-variant">
-              Play Happy Birthday Serenade when unlocked
+              Play her favorite song (Dhadak) when unlocked
             </span>
           </label>
 
