@@ -79,7 +79,7 @@ export function Shell({
             })}
           </nav>
 
-          {/* Zone 3: Single primary action (Music toggle + Finale quick link on mobile) */}
+          {/* Zone 3: Music toggle + Lock button */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -97,6 +97,16 @@ export function Shell({
               <span className="max-w-[140px] truncate">
                 {isMusicPlaying ? `Playing: ${currentSongTitle}` : 'Play Song'}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onLockApp}
+              title="Lock website"
+              aria-label="Lock website"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <span className="material-symbols-outlined text-lg">lock</span>
             </button>
           </div>
         </div>

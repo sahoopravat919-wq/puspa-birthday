@@ -31,16 +31,8 @@ import {
   type SavedSongMeta,
 } from './utils/songStorage';
 
-const UNLOCK_STORAGE_KEY = 'puspa_celebration_unlocked';
-
 export default function App() {
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(UNLOCK_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
   const [activeScreen, setActiveScreen] = useState<ScreenId>('surprise');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [activeSongId, setActiveSongId] = useState<SongId>('her-fav-1');
@@ -82,11 +74,6 @@ export default function App() {
   const handleUnlock = (startMusic: boolean) => {
     setIsUnlocked(true);
     setActiveScreen('surprise');
-    try {
-      sessionStorage.setItem(UNLOCK_STORAGE_KEY, 'true');
-    } catch {
-      // Ignore storage errors
-    }
     handleBurstLove();
     if (startMusic) {
       setIsMusicPlaying(true);
@@ -98,11 +85,6 @@ export default function App() {
     stopSongPlayback();
     setIsMusicPlaying(false);
     setIsUnlocked(false);
-    try {
-      sessionStorage.removeItem(UNLOCK_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
   };
 
   const handleToggleMusic = () => {
