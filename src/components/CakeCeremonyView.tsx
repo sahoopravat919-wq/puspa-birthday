@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react';
 import type { ScreenId } from '../data/celebrationData';
-import { playCelebrationChord, playChime } from '../utils/audio';
+import { playCelebrationChord, playChime, type SongId } from '../utils/audio';
+import { SongPlayerCard } from './SongPlayerCard';
 
 interface CakeCeremonyViewProps {
   onNavigate: (screen: ScreenId) => void;
   onBurstLove: () => void;
   isMusicPlaying: boolean;
+  activeSongId: SongId;
+  customSongName: string | null;
+  volume: number;
   onToggleMusic: () => void;
+  onSelectSong: (songId: SongId) => void;
+  onUploadCustomSong: (file: File) => void;
+  onChangeVolume: (volume: number) => void;
 }
 
 interface ConfettiPiece {
@@ -25,7 +32,13 @@ export function CakeCeremonyView({
   onNavigate,
   onBurstLove,
   isMusicPlaying,
+  activeSongId,
+  customSongName,
+  volume,
   onToggleMusic,
+  onSelectSong,
+  onUploadCustomSong,
+  onChangeVolume,
 }: CakeCeremonyViewProps) {
   const [targetTimestamp] = useState(
     () => Date.now() + 5 * 24 * 60 * 60 * 1000 + 12 * 60 * 60 * 1000
@@ -323,26 +336,18 @@ export function CakeCeremonyView({
           )}
         </div>
 
-        {/* Magical Birthday Tune */}
-        <div className="mt-space-lg pt-space-md border-t border-primary-fixed-dim/30 flex flex-col items-center">
-          <div className="flex items-center gap-3 bg-surface px-space-md py-3 rounded-full shadow-sm border border-primary/20">
-            <button
-              type="button"
-              onClick={onToggleMusic}
-              aria-label={isMusicPlaying ? 'Pause Magical Birthday Tune' : 'Play Magical Birthday Tune'}
-              className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform"
-            >
-              <span className="material-symbols-outlined">
-                {isMusicPlaying ? 'pause' : 'play_arrow'}
-              </span>
-            </button>
-            <div className="text-left pr-2">
-              <div className="font-label-md font-bold text-on-surface">Magical Birthday Tune</div>
-              <div className="text-xs text-on-surface-variant">
-                {isMusicPlaying ? 'Playing gentle music box melody' : 'Tap to play cheerful music'}
-              </div>
-            </div>
-          </div>
+        {/* Magical Birthday Song Player */}
+        <div className="mt-space-lg pt-space-md border-t border-primary-fixed-dim/30 max-w-md mx-auto w-full text-left">
+          <SongPlayerCard
+            isPlaying={isMusicPlaying}
+            activeSongId={activeSongId}
+            customSongName={customSongName}
+            volume={volume}
+            onTogglePlay={onToggleMusic}
+            onSelectSong={onSelectSong}
+            onUploadCustomSong={onUploadCustomSong}
+            onChangeVolume={onChangeVolume}
+          />
         </div>
 
         {/* One Last Surprise Button */}

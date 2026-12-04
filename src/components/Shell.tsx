@@ -5,8 +5,10 @@ interface ShellProps {
   activeScreen: ScreenId;
   onNavigate: (screen: ScreenId) => void;
   isMusicPlaying: boolean;
+  currentSongTitle: string;
   onToggleMusic: () => void;
   onBurstLove: () => void;
+  onLockApp: () => void;
   children: ReactNode;
 }
 
@@ -30,8 +32,10 @@ export function Shell({
   activeScreen,
   onNavigate,
   isMusicPlaying,
+  currentSongTitle,
   onToggleMusic,
   onBurstLove,
+  onLockApp,
   children,
 }: ShellProps) {
   const [infoModal, setInfoModal] = useState<'about' | 'wishes' | null>(null);
@@ -90,7 +94,9 @@ export function Shell({
               <span className="material-symbols-outlined text-base">
                 {isMusicPlaying ? 'pause' : 'music_note'}
               </span>
-              <span>{isMusicPlaying ? 'Playing Tune' : 'Birthday Tune'}</span>
+              <span className="max-w-[140px] truncate">
+                {isMusicPlaying ? `Playing: ${currentSongTitle}` : 'Play Song'}
+              </span>
             </button>
           </div>
         </div>
@@ -126,6 +132,14 @@ export function Shell({
               className="hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
             >
               About
+            </button>
+            <button
+              type="button"
+              onClick={onLockApp}
+              className="hover:text-primary transition-colors whitespace-nowrap cursor-pointer inline-flex items-center gap-1"
+            >
+              <span className="material-symbols-outlined text-sm">lock</span>
+              <span>Lock</span>
             </button>
           </div>
         </div>

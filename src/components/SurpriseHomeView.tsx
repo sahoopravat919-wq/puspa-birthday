@@ -6,21 +6,34 @@ import {
   TIMELINE_CHAPTERS,
   type ScreenId,
 } from '../data/celebrationData';
-import { playCelebrationChord, playChime } from '../utils/audio';
+import { playCelebrationChord, playChime, type SongId } from '../utils/audio';
 import { ResilientImage } from './ResilientImage';
+import { SongPlayerCard } from './SongPlayerCard';
 
 interface SurpriseHomeViewProps {
   onNavigate: (screen: ScreenId) => void;
   onBurstLove: () => void;
   isMusicPlaying: boolean;
+  activeSongId: SongId;
+  customSongName: string | null;
+  volume: number;
   onToggleMusic: () => void;
+  onSelectSong: (songId: SongId) => void;
+  onUploadCustomSong: (file: File) => void;
+  onChangeVolume: (volume: number) => void;
 }
 
 export function SurpriseHomeView({
   onNavigate,
   onBurstLove,
   isMusicPlaying,
+  activeSongId,
+  customSongName,
+  volume,
   onToggleMusic,
+  onSelectSong,
+  onUploadCustomSong,
+  onChangeVolume,
 }: SurpriseHomeViewProps) {
   // Live ticking milestone clock (counting toward next celebration midnight / milestone)
   const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
@@ -302,51 +315,17 @@ export function SurpriseHomeView({
 
         {/* Right Column: Music Player + Secret Love Vault */}
         <div className="lg:col-span-5 flex flex-col gap-space-lg">
-          {/* Interactive Music / Vibe Player */}
-          <div className="bg-surface-container-low rounded-xl p-space-md shadow-md border border-outline-variant/25">
-            <div className="flex items-center gap-space-md mb-space-md">
-              <div className="w-14 h-14 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-inner shrink-0">
-                <span className="material-symbols-outlined material-fill text-2xl">album</span>
-              </div>
-              <div>
-                <h3 className="font-headline-sm text-base text-on-surface font-semibold">
-                  Birthday Serenade Vibe
-                </h3>
-                <p className="font-body-sm text-on-surface-variant">
-                  Custom Soundtrack for Puspa
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-end gap-1.5 h-7 text-primary" aria-hidden="true">
-                <span
-                  className={`w-1.5 h-4 bg-primary rounded-full ${isMusicPlaying ? 'eq-bar' : ''}`}
-                />
-                <span
-                  className={`w-1.5 h-7 bg-primary rounded-full ${isMusicPlaying ? 'eq-bar' : ''}`}
-                  style={{ animationDelay: '0.12s' }}
-                />
-                <span
-                  className={`w-1.5 h-3 bg-primary rounded-full ${isMusicPlaying ? 'eq-bar' : ''}`}
-                  style={{ animationDelay: '0.24s' }}
-                />
-                <span
-                  className={`w-1.5 h-5 bg-primary rounded-full ${isMusicPlaying ? 'eq-bar' : ''}`}
-                  style={{ animationDelay: '0.36s' }}
-                />
-              </div>
-              <button
-                type="button"
-                aria-label={isMusicPlaying ? 'Pause Birthday Serenade' : 'Play Birthday Serenade'}
-                onClick={onToggleMusic}
-                className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer"
-              >
-                <span className="material-symbols-outlined">
-                  {isMusicPlaying ? 'pause' : 'play_arrow'}
-                </span>
-              </button>
-            </div>
-          </div>
+          {/* Interactive Music / Song Player */}
+          <SongPlayerCard
+            isPlaying={isMusicPlaying}
+            activeSongId={activeSongId}
+            customSongName={customSongName}
+            volume={volume}
+            onTogglePlay={onToggleMusic}
+            onSelectSong={onSelectSong}
+            onUploadCustomSong={onUploadCustomSong}
+            onChangeVolume={onChangeVolume}
+          />
 
           {/* Secret Love Vault */}
           <div className="bg-gradient-to-br from-primary-fixed to-surface-container-low rounded-xl p-space-lg text-center shadow-md border border-primary/30 flex-1 flex flex-col items-center justify-center">
