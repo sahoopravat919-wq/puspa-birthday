@@ -1,0 +1,424 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Puspa's Birthday Countdown &amp; Magical Cake Ceremony</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-bright": "#fdf9e9",
+            "inverse-on-surface": "#f5f1e1",
+            "on-surface": "#1c1c13",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#4d4727",
+            "on-tertiary-container": "#3c3618",
+            "surface-container": "#f2eede",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5516be",
+            "secondary-fixed": "#e9ddff",
+            "secondary-container": "#8455ef",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#323126",
+            "inverse-primary": "#ffafd3",
+            "surface-dim": "#dedacb",
+            "on-primary-fixed": "#3d0026",
+            "surface-container-low": "#f8f4e4",
+            "on-primary-container": "#6d0047",
+            "on-surface-variant": "#544249",
+            "tertiary": "#665f3d",
+            "surface-container-high": "#ece8d9",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#ffafd3",
+            "on-error": "#ffffff",
+            "surface-variant": "#e6e3d3",
+            "primary-container": "#f472b6",
+            "outline": "#87717a",
+            "tertiary-fixed": "#ede3b8",
+            "on-secondary-container": "#fffbff",
+            "primary-fixed": "#ffd8e7",
+            "outline-variant": "#dac0c9",
+            "background": "#fdf9e9",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#a89f78",
+            "on-secondary-fixed": "#23005c",
+            "on-tertiary-fixed": "#201c02",
+            "surface-tint": "#a43073",
+            "surface-container-highest": "#e6e3d3",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#a43073",
+            "tertiary-fixed-dim": "#d1c79d",
+            "on-background": "#1c1c13",
+            "secondary": "#6b38d4",
+            "on-primary": "#ffffff",
+            "surface": "#fdf9e9",
+            "on-primary-fixed-variant": "#85145a"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.375rem",
+            "margin": "2rem",
+            "space-sm": "0.75rem",
+            "space-md": "1.25rem",
+            "space-lg": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "3.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-xl": ["Playfair Display"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+            "headline-xl": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "headline-xl-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["26px", {"lineHeight": "34px", "fontWeight": "500"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.85; }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 3s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    .flame {
+      transform-origin: bottom center;
+      transition: all 0.3s ease;
+    }
+    .flame.extinguished {
+      transform: scale(0);
+      opacity: 0;
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+      50% { transform: scale(1.15) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)); }
+    }
+    .animate-flicker {
+      animation: flicker 0.6s infinite alternate;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-full flex flex-col selection:bg-primary-container selection:text-on-primary-container pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-space-md py-space-sm max-w-7xl mx-auto">
+<div class="flex items-center gap-space-sm">
+<a class="text-primary hover:text-primary-container transition-colors duration-200 flex items-center justify-center p-1 rounded-full" href="#">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</a>
+<span class="text-headline-sm font-headline-sm font-semibold text-primary dark:text-inverse-primary">Magical Birthday Moment</span>
+</div>
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-3xl w-full mx-auto px-space-md py-space-lg flex flex-col gap-space-xl">
+<!-- Hero Section / Greeting -->
+<section class="text-center flex flex-col items-center gap-space-sm mt-space-sm">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm shadow-sm animate-pulse-soft">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Celebrating Puspa's Special Day</span>
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h1 class="font-headline-xl text-on-surface dark:text-inverse-surface tracking-tight mt-space-xs">
+        Puspa's Magical Celebration
+      </h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mx-auto">
+        Every second counts down to the most wonderful moment of the year. Make a wish and let the magic begin!
+      </p>
+</section>
+<!-- Live Birthday Countdown Timer -->
+<section class="bg-surface-container-low dark:bg-surface-container rounded-lg p-space-lg shadow-sm border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-9xl text-primary" data-icon="favorite">favorite</span>
+</div>
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-md text-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined" data-icon="timer" style="font-variation-settings: 'FILL' 1;">timer</span>
+          Live Birthday Countdown
+        </h2>
+<span class="text-label-sm font-label-sm px-space-sm py-space-xs bg-surface-container-high rounded-full text-on-surface-variant">Active Celebration</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md text-center">
+<!-- Days -->
+<div class="bg-surface-container-lowest dark:bg-surface p-space-md rounded-lg shadow-sm border border-primary-fixed-dim/40 flex flex-col items-center justify-center animate-float" style="animation-delay: 0s;">
+<span class="font-headline-lg text-primary" id="days">05</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Days</span>
+</div>
+<!-- Hours -->
+<div class="bg-surface-container-lowest dark:bg-surface p-space-md rounded-lg shadow-sm border border-primary-fixed-dim/40 flex flex-col items-center justify-center animate-float" style="animation-delay: 0.5s;">
+<span class="font-headline-lg text-primary" id="hours">12</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Hours</span>
+</div>
+<!-- Minutes -->
+<div class="bg-surface-container-lowest dark:bg-surface p-space-md rounded-lg shadow-sm border border-primary-fixed-dim/40 flex flex-col items-center justify-center animate-float" style="animation-delay: 1s;">
+<span class="font-headline-lg text-primary" id="minutes">00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Minutes</span>
+</div>
+<!-- Seconds -->
+<div class="bg-surface-container-lowest dark:bg-surface p-space-md rounded-lg shadow-sm border border-primary-fixed-dim/40 flex flex-col items-center justify-center animate-float" style="animation-delay: 1.5s;">
+<span class="font-headline-lg text-primary" id="seconds">00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Seconds</span>
+</div>
+</div>
+</section>
+<!-- Interactive Birthday Cake Section -->
+<section class="bg-gradient-to-b from-primary-fixed/20 to-surface-container-low rounded-lg p-space-lg shadow-sm border border-primary-fixed-dim/50 text-center relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-20" id="confetti-container"></div>
+<div class="flex flex-col items-center gap-space-sm mb-space-md">
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-on-primary-container font-bold">Interactive Ceremony</span>
+<h2 class="font-headline-lg text-on-surface">The Magical Cake Ceremony</h2>
+<p class="text-body-sm text-on-surface-variant max-w-md">
+          Tap the buttons below to light up the candles, then blow them out to trigger a wonderful surprise celebration!
+        </p>
+</div>
+<!-- Cake Graphic Representation -->
+<div class="relative w-64 h-64 mx-auto my-space-md flex items-end justify-center">
+<!-- Candles & Flames container -->
+<div class="absolute top-6 w-48 flex justify-around z-10">
+<div class="relative flex flex-col items-center">
+<div class="flame w-4 h-6 bg-amber-400 rounded-full animate-flicker shadow-[0_0_12px_#fbbf24]" id="flame-1"></div>
+<div class="w-2 h-10 bg-amber-100 rounded-sm"></div>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="flame w-4 h-6 bg-amber-400 rounded-full animate-flicker shadow-[0_0_12px_#fbbf24]" id="flame-2"></div>
+<div class="w-2 h-10 bg-amber-100 rounded-sm"></div>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="flame w-4 h-6 bg-amber-400 rounded-full animate-flicker shadow-[0_0_12px_#fbbf24]" id="flame-3"></div>
+<div class="w-2 h-10 bg-amber-100 rounded-sm"></div>
+</div>
+</div>
+<!-- Cake Tiers -->
+<div class="w-full flex flex-col items-center">
+<!-- Top Tier -->
+<div class="w-36 h-14 bg-primary-container rounded-t-xl shadow-inner relative flex items-center justify-center border-b-2 border-primary/20">
+<div class="absolute -top-2 w-full flex justify-around px-2">
+<div class="w-4 h-4 rounded-full bg-surface-bright"></div>
+<div class="w-4 h-4 rounded-full bg-surface-bright"></div>
+<div class="w-4 h-4 rounded-full bg-surface-bright"></div>
+<div class="w-4 h-4 rounded-full bg-surface-bright"></div>
+</div>
+<span class="text-on-primary-container font-headline-sm text-xs font-bold tracking-wider">PUSPA</span>
+</div>
+<!-- Middle Tier -->
+<div class="w-48 h-16 bg-secondary-fixed-dim/60 rounded-t-lg shadow-inner relative flex items-center justify-center">
+<div class="absolute top-0 w-full flex justify-around">
+<div class="w-5 h-5 rounded-full bg-surface-bright"></div>
+<div class="w-5 h-5 rounded-full bg-surface-bright"></div>
+<div class="w-5 h-5 rounded-full bg-surface-bright"></div>
+<div class="w-5 h-5 rounded-full bg-surface-bright"></div>
+<div class="w-5 h-5 rounded-full bg-surface-bright"></div>
+</div>
+<div class="flex gap-2 opacity-60">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="favorite">favorite</span>
+</div>
+</div>
+<!-- Bottom Tier -->
+<div class="w-64 h-20 bg-primary/20 rounded-t-2xl shadow-md relative flex items-center justify-center">
+<div class="absolute top-0 w-full flex justify-around">
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright shadow-sm"></div>
+</div>
+<span class="text-primary font-headline-sm text-sm font-bold tracking-widest mt-2">HAPPY BIRTHDAY</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons for Cake -->
+<div class="flex flex-wrap justify-center gap-space-sm mt-space-md">
+<button class="px-space-md py-space-sm bg-surface rounded-full shadow-sm text-primary font-label-md font-bold border border-primary/30 hover:bg-primary-fixed-dim/20 transition-all active:scale-98 flex items-center gap-space-xs" id="light-btn" onclick="lightCandles()">
+<span class="material-symbols-outlined text-base" data-icon="local_fire_department">local_fire_department</span>
+          Light Candles
+        </button>
+<button class="px-space-lg py-space-sm bg-primary text-on-primary rounded-full shadow-lg font-label-md font-bold hover:opacity-95 transition-all active:scale-98 flex items-center gap-space-xs" id="blow-btn" onclick="blowCandles()">
+<span class="material-symbols-outlined text-base" data-icon="air">air</span>
+          Blow Out Candles
+        </button><button class="px-space-md py-space-sm bg-surface-container-high rounded-full shadow-sm text-on-surface font-label-md font-bold border border-outline-variant/30 hover:bg-surface-container-highest transition-all active:scale-98 flex items-center gap-space-xs" id="reset-btn" onclick="lightCandles()"><span class="material-symbols-outlined text-base">refresh</span>Reset</button>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-space-sm italic" id="cake-status">Candles are glowing brightly awaiting your wish!</p>
+<div class="mt-space-lg pt-space-md border-t border-primary-fixed-dim/30 flex flex-col items-center gap-space-md"><div class="flex flex-col items-center gap-space-xs"><h3 class="font-headline-md text-on-surface">Virtual Cake Cutting</h3><p class="text-body-sm text-on-surface-variant">Click the knife to slice a delicious piece for Puspa!</p></div><button class="px-space-md py-space-sm bg-primary-container text-on-primary-container rounded-full shadow-md font-label-md font-bold hover:opacity-95 transition-all flex items-center gap-space-xs" onclick="sliceCake()"><span class="material-symbols-outlined text-base">content_cut</span>Cut the Cake</button><p class="text-label-sm italic text-primary hidden" id="slice-status">🍰 Slice ready! A delicious layer of strawberry magic revealed!</p></div><div class="mt-space-lg pt-space-md border-t border-primary-fixed-dim/30 flex flex-col items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface p-space-md rounded-full shadow-sm border border-primary/20"><button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm" id="music-toggle-btn" onclick="toggleMusic()"><span class="material-symbols-outlined">play_arrow</span></button><div class="text-left"><div class="font-label-md font-bold text-on-surface">Magical Birthday Tune</div><div class="text-xs text-on-surface-variant">Tap to play/pause cheerful music</div></div></div></div><div class="mt-space-lg pt-space-md border-t border-primary-fixed-dim/30 flex flex-col items-center gap-space-md"><button class="px-space-lg py-space-sm bg-secondary text-on-secondary rounded-full shadow-lg font-label-md font-bold hover:opacity-95 transition-all flex items-center gap-space-xs" onclick="openSecretSurprise()"><span class="material-symbols-outlined">auto_awesome</span>One Last Surprise For You</button></div><div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm z-50 flex items-center justify-center p-space-md hidden" id="secret-modal"><div class="bg-surface rounded-lg p-space-lg max-w-md w-full shadow-lg border border-primary/30 flex flex-col items-center text-center relative gap-space-md"><button class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface" onclick="closeSecretSurprise()"><span class="material-symbols-outlined">close</span></button><span class="material-symbols-outlined text-4xl text-primary">favorite</span><h3 class="font-headline-lg text-on-surface">A Secret Message For You</h3><p class="font-body-md text-on-surface-variant leading-relaxed">Puspa, you bring endless joy to everyone around you. May your dreams soar higher this year and every single day ahead be filled with boundless magic!</p><button class="px-space-md py-space-sm bg-primary text-on-primary rounded-full font-label-md font-bold" onclick="closeSecretSurprise()">Close with Love</button></div></div><script>function sliceCake(){document.getElementById('slice-status').classList.remove('hidden');triggerConfetti();}let isPlaying=false;function toggleMusic(){isPlaying=!isPlaying;const btn=document.getElementById('music-toggle-btn');btn.innerHTML=isPlaying?'<span class="material-symbols-outlined">pause</span>':'<span class="material-symbols-outlined">play_arrow</span>';}function openSecretSurprise(){document.getElementById('secret-modal').classList.remove('hidden');triggerConfetti();}function closeSecretSurprise(){document.getElementById('secret-modal').classList.add('hidden');}</script></section>
+<!-- Personal Birthday Wish Message -->
+<section class="bg-surface-container-low dark:bg-surface-container rounded-lg p-space-lg shadow-sm border border-outline-variant/30 flex flex-col gap-space-md relative">
+<div class="absolute top-6 right-6 text-primary/20">
+<span class="material-symbols-outlined text-6xl" data-icon="format_quote">format_quote</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-lg shadow-sm">
+          BP
+        </div>
+<div>
+<h3 class="font-headline-sm text-on-surface">A Special Note For Puspa</h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant">From Your Best Friend</span>
+</div>
+</div>
+<div class="space-y-space-sm font-body-md text-on-surface-variant leading-relaxed">
+<p>
+          Dearest Puspa,
+        </p>
+<p>
+          Happy, happy birthday to the most incredible soul I know! Your warmth, laughter, and radiant spirit light up every single room you walk into. 
+        </p>
+<p>
+          May this coming year bring you boundless joy, magnificent adventures, and all the sweet moments your heart can hold. Never stop shining as brightly as you do today!
+        </p>
+<p class="font-headline-sm text-primary italic pt-space-xs">
+          With all my love and endless hugs, <br>— Your Best Friend Forever
+        </p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-md py-space-xs pb-safe bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+<span class="text-label-sm font-label-sm mt-0.5">Memories</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-space-md py-space-xs transition-all duration-200 scale-98" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="card_giftcard" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Wishes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="photo_library">photo_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">Gallery</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container flex flex-col items-center justify-center w-full px-space-md py-space-lg text-center max-w-7xl mx-auto mt-auto">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Made with love for Puspa's Special Day</span>
+<div class="flex gap-space-md mt-space-sm text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors duration-200" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">Terms</a>
+<a class="hover:text-primary transition-colors duration-200" href="#">About</a>
+</div>
+</footer>
+<!-- Micro-interaction & Countdown Script -->
+<script>
+    // Countdown Timer logic
+    function updateCountdown() {
+      // Set a target celebration date a few days ahead
+      const targetDate = new Date().getTime() + (5 * 24 * 60 * 60 * 1000) + (12 * 60 * 60 * 1000);
+      
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, '0');
+      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Cake Ceremony Interaction
+    function lightCandles() {
+      document.getElementById('flame-1').classList.remove('extinguished');
+      document.getElementById('flame-2').classList.remove('extinguished');
+      document.getElementById('flame-3').classList.remove('extinguished');
+      document.getElementById('cake-status').innerText = "Candles are glowing brightly awaiting your wish!";
+    }
+
+    function blowCandles() {
+      document.getElementById('flame-1').classList.add('extinguished');
+      document.getElementById('flame-2').classList.add('extinguished');
+      document.getElementById('flame-3').classList.add('extinguished');
+      document.getElementById('cake-status').innerText = "🎉 Yay! Happy Birthday Puspa! Your wish has been sent to the stars! ✨";
+      
+      triggerConfetti();
+    }
+
+    function triggerConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      
+      const colors = ['#f472b6', '#a43073', '#ffd8e7', '#ffafd3', '#e9ddff', '#6b38d4'];
+      
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'absolute';
+        particle.style.width = `${Math.random() * 8 + 4}px`;
+        particle.style.height = `${Math.random() * 8 + 4}px`;
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+        particle.style.pointerEvents = 'none';
+        
+        container.appendChild(particle);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 120 + 40;
+        const destinationX = Math.cos(angle) * velocity;
+        const destinationY = Math.sin(angle) * velocity;
+
+        particle.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${destinationX}px, ${destinationY}px) scale(0)`, opacity: 0 }
+        ], {
+          duration: 1000 + Math.random() * 1000,
+          easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+          fill: 'forwards'
+        });
+      }
+    }
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

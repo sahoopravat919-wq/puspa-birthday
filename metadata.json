@@ -1,0 +1,6 @@
+{
+  "name": "For Puspa",
+  "description": "A magical interactive birthday celebration made just for Puspa — featuring a countdown, candle ceremony, heartfelt letter, 10 reasons you're special, and a Polaroid memory gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

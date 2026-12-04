@@ -1,0 +1,319 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Little Pieces of Puspa – Beautiful Memories</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "inverse-surface": "#323126",
+              "on-primary": "#ffffff",
+              "on-background": "#1c1c13",
+              "error-container": "#ffdad6",
+              "outline": "#87717a",
+              "on-primary-fixed": "#3d0026",
+              "surface-dim": "#dedacb",
+              "on-tertiary-fixed": "#201c02",
+              "surface-tint": "#a43073",
+              "tertiary-container": "#a89f78",
+              "on-primary-container": "#6d0047",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#e6e3d3",
+              "surface-container-low": "#f8f4e4",
+              "on-primary-fixed-variant": "#85145a",
+              "on-surface": "#1c1c13",
+              "on-secondary-container": "#fffbff",
+              "secondary-fixed-dim": "#d0bcff",
+              "on-secondary-fixed-variant": "#5516be",
+              "surface-bright": "#fdf9e9",
+              "on-secondary-fixed": "#23005c",
+              "error": "#ba1a1a",
+              "primary": "#a43073",
+              "primary-fixed": "#ffd8e7",
+              "primary-fixed-dim": "#ffafd3",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "secondary": "#6b38d4",
+              "surface-container": "#f2eede",
+              "tertiary-fixed": "#ede3b8",
+              "tertiary": "#665f3d",
+              "secondary-fixed": "#e9ddff",
+              "surface-container-high": "#ece8d9",
+              "on-error-container": "#93000a",
+              "outline-variant": "#dac0c9",
+              "on-surface-variant": "#544249",
+              "on-tertiary-fixed-variant": "#4d4727",
+              "primary-container": "#f472b6",
+              "inverse-on-surface": "#f5f1e1",
+              "tertiary-fixed-dim": "#d1c79d",
+              "surface": "#fdf9e9",
+              "surface-variant": "#e6e3d3",
+              "inverse-primary": "#ffafd3",
+              "on-tertiary-container": "#3c3618",
+              "secondary-container": "#8455ef",
+              "on-tertiary": "#ffffff",
+              "background": "#fdf9e9"
+            },
+            "borderRadius": {
+              "DEFAULT": "1rem",
+              "lg": "2rem",
+              "xl": "3rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-xl": "3.5rem",
+              "gutter": "1.5rem",
+              "space-sm": "0.75rem",
+              "space-xs": "0.375rem",
+              "margin": "2rem",
+              "space-lg": "2rem",
+              "space-md": "1.25rem"
+            },
+            "fontFamily": {
+              "headline-md": ["Playfair Display"],
+              "headline-xl-mobile": ["Playfair Display"],
+              "headline-lg-mobile": ["Playfair Display"],
+              "label-md": ["Plus Jakarta Sans"],
+              "headline-xl": ["Playfair Display"],
+              "body-md": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "headline-sm": ["Playfair Display"],
+              "label-sm": ["Plus Jakarta Sans"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+              "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+              "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "500" }],
+              "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+              "headline-xl": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+              "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+              "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+              "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "500" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      @keyframes floatUp {
+        0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+        50% { opacity: 0.8; }
+        100% { transform: translateY(-300px) scale(1.2); opacity: 0; }
+      }
+      .floating-heart {
+        position: absolute;
+        animation: floatUp 6s ease-in-out infinite;
+        color: #f472b6;
+        pointer-events: none;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col relative pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 dark:bg-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-space-md py-space-sm max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold">Little Pieces of Puspa</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-space-md py-space-lg relative overflow-hidden">
+<!-- Background Floating Hearts Container -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none z-0" id="hearts-container"></div>
+<!-- Header Section -->
+<section class="text-center mb-space-xl relative z-10">
+<h2 class="text-headline-xl-mobile md:text-headline-xl font-headline-xl text-primary mb-space-sm">Little Pieces of Puspa</h2>
+<p class="text-body-lg text-on-surface-variant max-w-xl mx-auto font-body-lg">A curated gallery of cherished moments, laughter, and sunshine.</p>
+</section>
+<!-- Polaroid Grid (12 items) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-space-lg relative z-10 mb-space-xl">
+<!-- Polaroid 1 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuDXNXL-thqzjKJACL0bNZ-kN6Dc6ynG7dOgeF4kX3EWvy8uaKD1U_MT6SarsxWyJeDNUvnfg6GyM3hgSRE4v2uMhNgF9BDvaXE7qD6KeenOhpR8YeJOrx5kafslJ0FICpa3FoHVfS1Tl0ydwpX4Az-0hwRidsxrISS19RDmrr9cTk6qmzzXtRkPzeJz6imkxZrnYTV0IXS26oCJHUh1sYODDZHvBcGWnZEqQ-JdIoA-5MTm_kL1_H26_A', 'Even in black and white, your smile brings all the colours.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A detailed high-end fashion photography shot of a joyful young woman walking along a scenic coastline during sunset, wearing a light vintage dress, with gentle waves crashing against the shore in soft monochrome styling, highlighted by delicate pink design system accents and luminous lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXNXL-thqzjKJACL0bNZ-kN6Dc6ynG7dOgeF4kX3EWvy8uaKD1U_MT6SarsxWyJeDNUvnfg6GyM3hgSRE4v2uMhNgF9BDvaXE7qD6KeenOhpR8YeJOrx5kafslJ0FICpa3FoHVfS1Tl0ydwpX4Az-0hwRidsxrISS19RDmrr9cTk6qmzzXtRkPzeJz6imkxZrnYTV0IXS26oCJHUh1sYODDZHvBcGWnZEqQ-JdIoA-5MTm_kL1_H26_A"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Even in black and white, your smile brings all the colours."</p>
+</div>
+<!-- Polaroid 2 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuBql_aUdXQLMrAqgv8cSevh1fpB5xo34GODS9SyVuFH4xTdbSURf7G-L0Jt1ggRiqGoV5ULTbvIJ0AKCD80f6Rox5g7h9hJpREcZAb611-kSAdCwj5ViDJvLVugclZF1gmKV2PHRAgaMePhPNOC9qepJXKqw8V6Hx7VmEkbLfw5K-aZLw-D5ZOFfmW__4WkDd_h6xRjtJeQGBrMOyJX-jEz0nPzc4tt-kV5WenEmHmkPOprI6rq7qf96A', 'Surrounded by flowers, yet you are still the prettiest part of this memory.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A portrait photography shot of a smiling young woman surrounded by lush green foliage and vibrant blooming pink bougainvillea flowers in a sunlit garden, capturing a warm, romantic, and dreamy atmosphere with soft pastel tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBql_aUdXQLMrAqgv8cSevh1fpB5xo34GODS9SyVuFH4xTdbSURf7G-L0Jt1ggRiqGoV5ULTbvIJ0AKCD80f6Rox5g7h9hJpREcZAb611-kSAdCwj5ViDJvLVugclZF1gmKV2PHRAgaMePhPNOC9qepJXKqw8V6Hx7VmEkbLfw5K-aZLw-D5ZOFfmW__4WkDd_h6xRjtJeQGBrMOyJX-jEz0nPzc4tt-kV5WenEmHmkPOprI6rq7qf96A"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Surrounded by flowers, yet you are still the prettiest part of this memory."</p>
+</div>
+<!-- Polaroid 3 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuBQgAQUk4Xv6-Z9SIlLB0dNPalRHxn0-ZPKyfT5VxVcMAGhs7vd_c6x1sn-CMhxQ3dd74XkHESq_kd4y7v51TOYj28dU97Q0QWXmeZ8IWyJZWIQXwst01kF_DXBzR-dS4fI3QUO4_jXbAlAugL0cROfKAf6Vkz27FjLv8-V5AGrTwm2DFIWMIO6oulDbDKr1Ct8RgiQz4qwpV9qsnNam4GeVwmQ9xXLS9CkMSE-zdP6kly3YzSLucZUUw', 'Some moments dont need a pose; they just need to be remembered.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A candid lifestyle photography shot of a young woman sitting comfortably inside a modern cafe with artistic food illustrations on the wall behind her, warm natural sunlight streaming through windows, creating a cozy and intimate ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQgAQUk4Xv6-Z9SIlLB0dNPalRHxn0-ZPKyfT5VxVcMAGhs7vd_c6x1sn-CMhxQ3dd74XkHESq_kd4y7v51TOYj28dU97Q0QWXmeZ8IWyJZWIQXwst01kF_DXBzR-dS4fI3QUO4_jXbAlAugL0cROfKAf6Vkz27FjLv8-V5AGrTwm2DFIWMIO6oulDbDKr1Ct8RgiQz4qwpV9qsnNam4GeVwmQ9xXLS9CkMSE-zdP6kly3YzSLucZUUw"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Some moments don't need a pose; they just need to be remembered."</p>
+</div>
+<!-- Polaroid 4 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuCi6JYlnW2N28AHW2qxmD2zxUi8i-UPd3UQSZZuieDe9oz9SbQPOef9o5kJfvf4VdlDqAgcx2zUsd7KY0ndB21bY1E4gdAan0grT0E6_oFgo7ByYcf7QL85VesZkkduT7HEHQVjdE1D1IaKS2S7eFoHpC-hlK1jSid9HyFadL8n_nbax8nEiDaA83C7aAlwGj7WhkvtNM2CZymBExAx0rXlxeEyZLVPa4WVYKgIABLmBDWv78P_kNSPHQ', 'A face full of innocence and a smile full of happiness.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A charming close-up portrait of a young woman with gentle freckles and cute pink decorative bows in her dark wavy hair, smiling softly toward the camera under bright, flattering lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi6JYlnW2N28AHW2qxmD2zxUi8i-UPd3UQSZZuieDe9oz9SbQPOef9o5kJfvf4VdlDqAgcx2zUsd7KY0ndB21bY1E4gdAan0grT0E6_oFgo7ByYcf7QL85VesZkkduT7HEHQVjdE1D1IaKS2S7eFoHpC-hlK1jSid9HyFadL8n_nbax8nEiDaA83C7aAlwGj7WhkvtNM2CZymBExAx0rXlxeEyZLVPa4WVYKgIABLmBDWv78P_kNSPHQ"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"A face full of innocence and a smile full of happiness."</p>
+</div>
+<!-- Polaroid 5 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ7tnhgmBM5sXJf8rz9yMk68Y2b-aNMwcSFz2aT8lRqEl_nUwArbktkyLMkKTEHU-nvRp_x6YhNfPQY6OBY4ngMZ4Ej4Yr8Rq5MELsCahBMCOHd9JvOV7BJNMy2LQF6kyEcDnPqrm3ebumwKhLvjoVSU1S5bRggvY7Cw7dKwnP_sijhGui6nleCFy1U3Rw1-VvWWgazMY3L7cWXYU7NYQeGoBnMd4l6-O6ythRbaSm71rBocnT-G5yeg', 'Different poses, same beautiful Puspa! Saree memories hit differently.💕')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A collage-style portrait composition featuring a young woman draped in a vibrant pink and orange traditional saree, smiling radiantly in multiple graceful poses against a soft pastel wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ7tnhgmBM5sXJf8rz9yMk68Y2b-aNMwcSFz2aT8lRqEl_nUwArbktkyLMkKTEHU-nvRp_x6YhNfPQY6OBY4ngMZ4Ej4Yr8Rq5MELsCahBMCOHd9JvOV7BJNMy2LQF6kyEcDnPqrm3ebumwKhLvjoVSU1S5bRggvY7Cw7dKwnP_sijhGui6nleCFy1U3Rw1-VvWWgazMY3L7cWXYU7NYQeGoBnMd4l6-O6ythRbaSm71rBocnT-G5yeg"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Different poses, same beautiful Puspa! Saree memories hit differently.💕"</p>
+</div>
+<!-- Polaroid 6 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuAxRT2tiAHIh-_I9hBTjfjkstzTSf8fztaJY94MIxsbrdvYVlKtIsgE1BvBnEArEVDLHCnf8J3x0LJZt8uHRKpQseqq2tASMCiDmx38u9KnHER0nX-qBQzTA4zsCR9m3grQtq0knZZpJHWsGkd9jLd0nYu7kI3pWUy_yN8yH0A-XSu7O6KYkcZv9C7WzaWeGWnTSTyBxlLDheL94XFFJDzaWTZzfKYD7UqATg_7CQbbDaPJ1QErztPglQ', 'A little pose, a lovely smile, and a memory worth keeping forever.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="An intimate golden hour portrait of a young woman wearing elegant clear-framed glasses, standing against a rustic wooden door with warm sunset rays catching her dark wavy hair." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxRT2tiAHIh-_I9hBTjfjkstzTSf8fztaJY94MIxsbrdvYVlKtIsgE1BvBnEArEVDLHCnf8J3x0LJZt8uHRKpQseqq2tASMCiDmx38u9KnHER0nX-qBQzTA4zsCR9m3grQtq0knZZpJHWsGkd9jLd0nYu7kI3pWUy_yN8yH0A-XSu7O6KYkcZv9C7WzaWeGWnTSTyBxlLDheL94XFFJDzaWTZzfKYD7UqATg_7CQbbDaPJ1QErztPglQ"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"A little pose, a lovely smile, and a memory worth keeping forever."</p>
+</div>
+<!-- Polaroid 7 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuAm8CO05KYtEB3qtxHlYOM2GmYOu9bDFzRj8_S61ST-nhOwv7ESyESfoijmO-vUhviIk0Mq36yYx0nnud1_NiO5MGm14FkuDhVS2en9ZGxQn6varOT1f0H7gzznKsbMiXlMHqkzoCigT_4l2YgQf2D0ii9jbWrp07qTqfB_lNZWf7yGW2ryx4mOFIxqb4fIUeQKOY8Pt_Myawsguuat0qpYApZXjtKJWtQYA1Y8aVHwqe7uF9A98ppkWg', 'Nature made the background beautiful, but you made the picture special.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="An outdoor portrait photography shot of a smiling young woman wearing a dark ribbed turtleneck top, standing near an ancient stone wall draped with lush green vines and purple wildflowers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm8CO05KYtEB3qtxHlYOM2GmYOu9bDFzRj8_S61ST-nhOwv7ESyESfoijmO-vUhviIk0Mq36yYx0nnud1_NiO5MGm14FkuDhVS2en9ZGxQn6varOT1f0H7gzznKsbMiXlMHqkzoCigT_4l2YgQf2D0ii9jbWrp07qTqfB_lNZWf7yGW2ryx4mOFIxqb4fIUeQKOY8Pt_Myawsguuat0qpYApZXjtKJWtQYA1Y8aVHwqe7uF9A98ppkWg"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Nature made the background beautiful, but you made the picture special."</p>
+</div>
+<!-- Polaroid 8 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuAYkyj2hEOdPDNpqJJEjLH-FE6VaHp5Ew_2eIn43lHWS4xb1_ZWtfmLSkzlIpWN8jOHPEGw7GN7PWZ6k8Lq_IqHl2qmWV3FHpS1h9jR4fBrIqTyzlOjBevmyZYCPU3ASQP6XRpybXPAxUvIEHo7Te05H4S8XTbfp_Rssxm17mz2D_QelrKX-lijmMlyL5iB_PLpfkTIL12TdxIO9zbLewTA_b3X6o74YfFIFZlNuErdyBlSCOzMe9h_lQ', 'If happiness had a picture, this would be one of my favourites.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A candid indoor portrait of a young woman resting her chin on her hand, smiling playfully with soft natural lighting illuminating her features against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYkyj2hEOdPDNpqJJEjLH-FE6VaHp5Ew_2eIn43lHWS4xb1_ZWtfmLSkzlIpWN8jOHPEGw7GN7PWZ6k8Lq_IqHl2qmWV3FHpS1h9jR4fBrIqTyzlOjBevmyZYCPU3ASQP6XRpybXPAxUvIEHo7Te05H4S8XTbfp_Rssxm17mz2D_QelrKX-lijmMlyL5iB_PLpfkTIL12TdxIO9zbLewTA_b3X6o74YfFIFZlNuErdyBlSCOzMe9h_lQ"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"If happiness had a picture, this would be one of my favourites."</p>
+</div>
+<!-- Polaroid 9 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuBJOfovhd99doJknZ6FLIIza75UC8AyrIW2X1TxYisxZhigTdLUxgpqQO0trUwxlml1_am6QsOP3Fkdu63ANZuNJMI15hEeLOlr5ypgRNWkwZUrgjB-Az4vdWTku7wtRGn1RRJN6o-A220y078Ju-oSNmXZ9zXm04Zo8g1QSZ1xwCsNN2wwPXxV-BiJCyrnkWGwCJc1e-Anqx8gmXWddkAxSWoMQvI8rq-FN0TWlasL2U_zJzBMtZb_Hw', 'Life can be upside down sometimes, but never stop smiling!')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A warm, vibrant selfie of a young woman wearing a purple top, captured from a playful overhead angle in a brightly lit room with a cheerful and joyful expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJOfovhd99doJknZ6FLIIza75UC8AyrIW2X1TxYisxZhigTdLUxgpqQO0trUwxlml1_am6QsOP3Fkdu63ANZuNJMI15hEeLOlr5ypgRNWkwZUrgjB-Az4vdWTku7wtRGn1RRJN6o-A220y078Ju-oSNmXZ9zXm04Zo8g1QSZ1xwCsNN2wwPXxV-BiJCyrnkWGwCJc1e-Anqx8gmXWddkAxSWoMQvI8rq-FN0TWlasL2U_zJzBMtZb_Hw"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Life can be upside down sometimes, but never stop smiling!"</p>
+</div>
+<!-- Polaroid 10 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuC9IQLzjlO8ZQ4Iex6Uah6ICwGiuz4_vYshRcztwi6WMlX36phBzDHtwA-ZVY5sBH6dZ4BWQoPYNN0KCzfjShSfQSrxKj6QOtABhfB8qF7igDcpujs0yR32_yz-kAatHbBpVtuOIwTYhpRQJMP6E_IpLTjOhfFgUF8nduHHjGTtsZiOP8iCtYWe7nlbR3b4nnCPYFh8qLJLomFcEFFwhhb90ZbTSUaQWenqY2b0tOBhcBi9FAjbY_IpwQ', 'One more picture, one more memory, one more reason to celebrate you.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A cheerful portrait of a young woman with gorgeous dark curly hair wearing a striped top, smiling brightly against a soft warm yellow background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9IQLzjlO8ZQ4Iex6Uah6ICwGiuz4_vYshRcztwi6WMlX36phBzDHtwA-ZVY5sBH6dZ4BWQoPYNN0KCzfjShSfQSrxKj6QOtABhfB8qF7igDcpujs0yR32_yz-kAatHbBpVtuOIwTYhpRQJMP6E_IpLTjOhfFgUF8nduHHjGTtsZiOP8iCtYWe7nlbR3b4nnCPYFh8qLJLomFcEFFwhhb90ZbTSUaQWenqY2b0tOBhcBi9FAjbY_IpwQ"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"One more picture, one more memory, one more reason to celebrate you."</p>
+</div>
+<!-- Polaroid 11 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer -rotate-1" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuDXNXL-thqzjKJACL0bNZ-kN6Dc6ynG7dOgeF4kX3EWvy8uaKD1U_MT6SarsxWyJeDNUvnfg6GyM3hgSRE4v2uMhNgF9BDvaXE7qD6KeenOhpR8YeJOrx5kafslJ0FICpa3FoHVfS1Tl0ydwpX4Az-0hwRidsxrISS19RDmrr9cTk6qmzzXtRkPzeJz6imkxZrnYTV0IXS26oCJHUh1sYODDZHvBcGWnZEqQ-JdIoA-5MTm_kL1_H26_A', 'Every glance of yours holds a universe of grace and warmth.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A beautiful atmospheric portrait of a young woman near a scenic water fountain surrounded by tropical greenery and glowing ambient lights, exuding warmth and elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXNXL-thqzjKJACL0bNZ-kN6Dc6ynG7dOgeF4kX3EWvy8uaKD1U_MT6SarsxWyJeDNUvnfg6GyM3hgSRE4v2uMhNgF9BDvaXE7qD6KeenOhpR8YeJOrx5kafslJ0FICpa3FoHVfS1Tl0ydwpX4Az-0hwRidsxrISS19RDmrr9cTk6qmzzXtRkPzeJz6imkxZrnYTV0IXS26oCJHUh1sYODDZHvBcGWnZEqQ-JdIoA-5MTm_kL1_H26_A"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Every glance of yours holds a universe of grace and warmth."</p>
+</div>
+<!-- Polaroid 12 -->
+<div class="bg-surface-container-lowest p-space-sm pb-space-md rounded shadow-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 cursor-pointer rotate-2" onclick="openLightbox('https://lh3.googleusercontent.com/aida-public/AB6AXuBql_aUdXQLMrAqgv8cSevh1fpB5xo34GODS9SyVuFH4xTdbSURf7G-L0Jt1ggRiqGoV5ULTbvIJ0AKCD80f6Rox5g7h9hJpREcZAb611-kSAdCwj5ViDJvLVugclZF1gmKV2PHRAgaMePhPNOC9qepJXKqw8V6Hx7VmEkbLfw5K-aZLw-D5ZOFfmW__4WkDd_h6xRjtJeQGBrMOyJX-jEz0nPzc4tt-kV5WenEmHmkPOprI6rq7qf96A', 'Forever cherished, endlessly loved — here is to a lifetime of beautiful smiles.')">
+<div class="w-full h-64 bg-surface-variant overflow-hidden rounded-sm mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="A stunning outdoor portrait of a smiling young woman framed by vibrant floral bushes and warm golden sunlight, capturing a joyous and unforgettable celebration moment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBql_aUdXQLMrAqgv8cSevh1fpB5xo34GODS9SyVuFH4xTdbSURf7G-L0Jt1ggRiqGoV5ULTbvIJ0AKCD80f6Rox5g7h9hJpREcZAb611-kSAdCwj5ViDJvLVugclZF1gmKV2PHRAgaMePhPNOC9qepJXKqw8V6Hx7VmEkbLfw5K-aZLw-D5ZOFfmW__4WkDd_h6xRjtJeQGBrMOyJX-jEz0nPzc4tt-kV5WenEmHmkPOprI6rq7qf96A"/>
+</div>
+<p class="font-headline-sm text-on-surface text-center italic text-body-sm">"Forever cherished, endlessly loved — here's to a lifetime of beautiful smiles."</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-surface-container py-space-lg text-center mt-auto">
+<div class="flex flex-col items-center justify-center w-full px-space-md max-w-7xl mx-auto gap-space-sm">
+<p class="text-body-sm font-body-sm text-on-surface-variant">Made with love for Puspa's Special Day</p>
+<div class="flex gap-space-md text-label-sm font-label-sm text-primary">
+<a class="hover:text-on-surface" href="#">Privacy</a>
+<a class="hover:text-on-surface" href="#">Terms</a>
+<a class="hover:text-on-surface" href="#">About</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-md py-space-xs pb-safe bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-label-sm font-label-sm mt-1">Memories</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-space-md py-space-xs transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="card_giftcard" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+<span class="text-label-sm font-label-sm mt-1">Wishes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="photo_library">photo_library</span>
+<span class="text-label-sm font-label-sm mt-1">Gallery</span>
+</a>
+</nav>
+<!-- Lightbox Modal -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/80 backdrop-blur-md hidden items-center justify-center p-space-md" id="lightbox">
+<div class="relative bg-surface p-space-md rounded-lg max-w-lg w-full flex flex-col items-center shadow-2xl animate-in fade-in zoom-in duration-200">
+<button class="absolute top-3 right-3 text-on-surface-variant hover:text-primary p-2" onclick="closeLightbox()">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<div class="w-full max-h-[70vh] overflow-hidden rounded mb-space-md flex items-center justify-center">
+<img class="max-h-[60vh] object-contain rounded" id="lightbox-img" src=""/>
+</div>
+<p class="font-headline-md text-on-surface text-center italic" id="lightbox-caption"></p>
+</div>
+</div>
+<!-- JavaScript for Lightbox & Floating Hearts -->
+<script>
+      function openLightbox(imgSrc, captionText) {
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        const caption = document.getElementById('lightbox-caption');
+        
+        img.src = imgSrc;
+        caption.textContent = `"${captionText}"`;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      // Close on backdrop click
+      document.getElementById('lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') {
+          closeLightbox();
+        }
+      });
+
+      // Floating Hearts Generator
+      function createHeart() {
+        const container = document.getElementById('hearts-container');
+        if (!container) return;
+        
+        const heart = document.createElement('span');
+        heart.className = 'material-symbols-outlined floating-heart';
+        heart.textContent = 'favorite';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.bottom = '-20px';
+        heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        heart.style.fontVariationSettings = "'FILL' 1";
+        
+        container.appendChild(heart);
+        
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+
+      setInterval(createHeart, 600);
+    </script>
+</body></html>
